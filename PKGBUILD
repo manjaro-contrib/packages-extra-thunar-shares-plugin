@@ -1,37 +1,37 @@
 # Maintainer : Philip Müller <philm@manjaro.org>
 # Maintainer: Bernhard Landauer <bernhard@manjaro.org>
 # Contributor: DAC324
+# Contributor : maoxuner <maoxuner at 126 dot com>
+# Contributor : Sébastien Deligny <sebdeligny at gmail>
+# Contributor : Rob McCathie <korrode at gmail>
 # Contributor: SpepS <dreamspepser at yahoo dot it>
 # Contributor: vinz <vinz@archlinux.us>
 # Contributor: Aurélien DESBRIÈRES <ice.cube@gmx.com>
-# Contributor: Alexandru Ianu <alexandru.ianu at gmail>
+# Contributor: Daniel Jenssen <daerandin@gmail.com>
 
-_name=thunar-shares-plugin
-pkgname=$_name
-pkgver=0.3.1
+pkgname=thunar-shares-plugin
+pkgver=0.3.2
 pkgrel=1
-pkgdesc="Thunar plugin to quickly share a folder using Samba without requiring root access"
-arch=('i686' 'x86_64')
-url="http://goodies.xfce.org/projects/thunar-plugins/${_name}"
-license=('GPL2' 'LGPL')
-depends=('thunar>=1.7.0' 'samba' 'manjaro-settings-samba')
+pkgdesc="Quickly share a folder using Samba from Thunar"
+arch=('x86_64')
+url="https://docs.xfce.org/xfce/thunar/thunar-shares-plugin"
+license=('GPL2')
+depends=('samba' 'thunar')
 makedepends=('xfce4-dev-tools')
-provides=("${_name}=${pkgver}")
-replaces=("$_name-manjaro")
-conflicts=("${_name}" "$_name-manjaro" "$_name-gtk")
-source=("https://gitlab.xfce.org/thunar-plugins/thunar-shares-plugin/-/archive/master/${_name}-master.tar.bz2"
-        "shares.patch")
-sha256sums=('bdb4c5e3c4125522d5893caacf17d599e4bf259b947ee46961825f4e2e80810a'
-            '0a7541c3564271819b38389373bfdea23ee3c474221188771461e6716f5d4742')
+optdepends=('manjaro-settings-samba: Preconfigured Samba settings')
+provides=("$pkgname.so")
+conflicts=("$pkgname-manjaro" "$pkgname-gtk")
+replaces=("$pkgname-manjaro" "$pkgname-gtk")
+source=("https://archive.xfce.org/src/thunar-plugins/thunar-shares-plugin/0.3/$pkgname-$pkgver.tar.bz2")
+sha256sums=('1009d5e6c91534fa49a69090c53c54ab9da2e0428d08d8e687528f63a4ac3f07')
 
 build() {
-  cd "${srcdir}/${_name}-master"
-  patch -p1 -i "$srcdir"/shares.patch
-  ./autogen.sh --prefix=/usr --enable-debug=no
+  cd "$pkgname-$pkgver"
+  ./configure --prefix="$(pkg-config --variable prefix thunarx-3)"
   make
 }
 
 package() {
-  cd "${srcdir}/${_name}-master"
-  make DESTDIR="${pkgdir}" install
+  cd "$pkgname-$pkgver"
+  make DESTDIR="$pkgdir" install
 }
